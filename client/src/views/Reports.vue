@@ -485,4 +485,18 @@ export default {
   border-radius: 8px;
   margin: 1rem 0;
 }
+
+/* ---------- Responsive ---------- */
+/* Twelve monthly bars can't shrink below readable widths, so the chart scrolls
+   inside its card on narrow screens instead of widening the page. */
+@media (max-width: 768px) {
+  .chart-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bar-chart {
+    min-width: 560px;
+  }
+}
 </style>

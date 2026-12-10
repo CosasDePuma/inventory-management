@@ -1268,4 +1268,46 @@ export default {
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(100, 116, 139, 0.3);
 }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Revenue figures run to 11+ characters; keep them inside half-width cards. */
+  .kpi-value {
+    font-size: 1.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .order-health-container {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 0.5rem 0;
+  }
+
+  .donut-chart {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .h-bar-label {
+    width: 90px;
+    min-width: 90px;
+    font-size: 0.813rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>

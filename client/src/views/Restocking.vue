@@ -400,4 +400,40 @@ export default {
 .unfunded-row td {
   color: #64748b;
 }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .budget-card {
+    padding: 1rem;
+  }
+
+  .budget-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .budget-value {
+    font-size: 1.75rem;
+  }
+
+  /* The full-coverage hint moves to its own line below the min/max labels. */
+  .budget-scale {
+    flex-wrap: wrap;
+  }
+
+  .budget-hint {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .place-order-btn {
+    width: 100%;
+  }
+
+  .order-confirmation {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 </style>

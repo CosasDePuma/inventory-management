@@ -360,4 +360,11 @@ export default {
   font-size: 0.813rem;
   color: #64748b;
 }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .orders-table {
+    min-width: 960px;
+  }
+}
 </style>

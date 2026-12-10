@@ -486,4 +486,123 @@ tbody tr:hover {
   margin: 1rem 0;
   font-size: 0.938rem;
 }
+
+/* ---------- Responsive layout ---------- */
+
+/* Grid children default to min-width: auto, which lets wide content (tables, charts)
+   push a column past the viewport instead of scrolling inside its card. */
+.card,
+.stat-card {
+  min-width: 0;
+}
+
+/* Header: below ~1200px the 7 tabs no longer fit beside the logo, so they move to
+   their own row and scroll horizontally instead of stretching the page. */
+@media (max-width: 1200px) {
+  .nav-container {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.75rem 1.5rem 0;
+    row-gap: 0.5rem;
+  }
+
+  .nav-container > .language-switcher {
+    margin-left: auto;
+  }
+
+  .nav-container > .nav-tabs {
+    order: 10;
+    flex-basis: 100%;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tabs a {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.625rem 1rem;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0.625rem 1rem 0;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .nav-container > .language-switcher {
+    margin-right: 0.25rem;
+  }
+
+  .logo h1 {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .nav-tabs a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .page-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .page-header p {
+    font-size: 0.875rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>

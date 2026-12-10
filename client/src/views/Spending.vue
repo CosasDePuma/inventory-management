@@ -694,7 +694,7 @@ export default {
 
 .two-column-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -848,5 +848,24 @@ export default {
 
 .text-right {
   text-align: right;
+}
+
+/* ---------- Responsive ---------- */
+/* Twelve monthly bars can't shrink below readable widths, so the chart scrolls
+   inside its card on narrow screens instead of widening the page. */
+@media (max-width: 768px) {
+  .chart-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bar-chart {
+    min-width: 640px;
+  }
+
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
 }
 </style>

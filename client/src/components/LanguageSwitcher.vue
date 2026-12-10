@@ -180,4 +180,11 @@ const selectLanguage = (locale) => {
   color: #2563eb;
   flex-shrink: 0;
 }
+
+/* On phones the globe icon is enough; the full language name takes too much header room. */
+@media (max-width: 768px) {
+  .language-label {
+    display: none;
+  }
+}
 </style>

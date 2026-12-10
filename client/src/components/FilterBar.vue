@@ -191,4 +191,45 @@ export default {
   width: 18px;
   height: 18px;
 }
+
+/* The header grows to two rows below 1200px, so the fixed 70px sticky offset
+   would overlap it; let the filters scroll with the page instead. */
+@media (max-width: 1200px) {
+  .filters-bar {
+    position: static;
+  }
+
+  .filters-container {
+    padding: 0 1.5rem;
+  }
+
+  .filters-grid {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filters-container {
+    padding: 0 1rem;
+    align-items: flex-start;
+  }
+
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .filter-select {
+    min-width: 0;
+    width: 100%;
+  }
+}
 </style>

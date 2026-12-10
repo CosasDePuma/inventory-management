@@ -278,4 +278,11 @@ const handleLogout = () => {
   min-width: 20px;
   text-align: center;
 }
+
+/* On phones the avatar alone identifies the menu; the name would push it to a new row. */
+@media (max-width: 768px) {
+  .profile-name {
+    display: none;
+  }
+}
 </style>

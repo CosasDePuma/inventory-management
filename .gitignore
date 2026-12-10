@@ -53,3 +53,13 @@ logs/
 
 # Environment variables
 .env
+
+# Nix / direnv
+!flake.lock
+.direnv/
+result
+result-*
+
+# Restocking orders written at runtime
+server/data/restock_orders.json
+server/data/restock_orders.json.tmp
